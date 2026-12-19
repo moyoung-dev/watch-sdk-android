@@ -1,0 +1,18 @@
+name: Compatibility / 兼容性
+description: Watch model, firmware and callbacks / 手表型号、固件和回调
+body:
+  - type: markdown
+    attributes:
+      value: Remove private data and device identifiers. 请移除个人数据及设备标识。
+  - type: input
+    id: environment
+    attributes:
+      label: SDK version and Android version / SDK 和 Android 版本
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Watch model, firmware and callbacks / 手表型号、固件和回调
+    validations:
+      required: true

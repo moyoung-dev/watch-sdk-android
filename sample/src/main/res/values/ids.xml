@@ -1,0 +1,4 @@
+<resources>
+    <item name="page_search" type="id"/>
+    <item name="feature_group" type="id"/>
+</resources>

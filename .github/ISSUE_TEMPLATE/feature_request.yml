@@ -1,0 +1,18 @@
+name: Feature / 功能建议
+description: Use case and desired behavior / 使用场景和预期行为
+body:
+  - type: markdown
+    attributes:
+      value: Remove private data and device identifiers. 请移除个人数据及设备标识。
+  - type: input
+    id: environment
+    attributes:
+      label: SDK version and Android version / SDK 和 Android 版本
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Use case and desired behavior / 使用场景和预期行为
+    validations:
+      required: true
