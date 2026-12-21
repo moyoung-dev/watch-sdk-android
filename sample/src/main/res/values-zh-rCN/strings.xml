@@ -1,4 +1,8 @@
 <resources>
+    <string name="app_name">Da Fit Watch SDK</string>
+    <string name="brand">Da Fit Watch  ·  %1$s</string>
+    <string name="language_en">English</string>
+    <string name="language_zh">@string/chinese_native_name</string>
     <string name="installed">安装成功</string>
     <string name="install_failed">安装失败</string>
     <string name="install_pending">已传输，等待安装反馈。无反馈时请在手表上核对并重连后再发送。</string>

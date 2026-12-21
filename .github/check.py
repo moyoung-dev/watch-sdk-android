@@ -1,6 +1,8 @@
 """Run from the public Android project root, before building."""
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -32,6 +34,27 @@ def require(ok, message):
         raise ValueError(message)
 
 
+HAN = re.compile(r'[\u3400-\u9fff\uf900-\ufaff\U00020000-\U000323af]')
+
+
+def check_language(path):
+    if path.suffix not in ('.java', '.xml', '.gradle', '.pro', '.py', '.properties', '.yml', '.sh') and path.name not in ('gradlew', 'gradlew.bat'):
+        return
+    text = path.read_text()
+    if path.parent.name == 'values-zh-rCN' or path.name == 'languages.xml':
+        text = re.sub(r'(<string\s[^>]*>)[^<]*(</string>)', r'\1\2', text)
+    if path.parent.name == 'ISSUE_TEMPLATE':
+        text = '\n'.join(line.partition('#')[2] for line in text.splitlines())
+    require(not HAN.search(text), f'Use English for code and comments: {path}')
+
+
+def check_commits():
+    # The initial release and CI fix predate the English-only policy.
+    baseline = 'fc85e17cbf3921074cb6c7555e2f0b0dbfac17ca'
+    messages = subprocess.check_output(['git', 'log', '--format=%B', baseline+'..HEAD'], text=True)
+    require(not HAN.search(messages), 'Use English for commit subjects and bodies')
+
+
 def check():
     meta = json.loads(Path('docs/versions.json').read_text())
     version = meta['latest']
@@ -50,12 +73,20 @@ def check():
         name = str(path)
         require(name in expected or SOURCE.fullmatch(name), f'Unexpected file: {name}')
         found.add(name)
+        check_language(path)
         if path.suffix not in ('.jar', '.png') and name != '.github/check.py':
             require(not PRIVATE.search(path.read_text()), f'Private content: {name}')
     require(expected <= found, f'Missing: {expected - found}')
     guide = Path('docs/index.html').read_text()
+    brand = 'Da Fit Watch Android SDK'
+    require(brand+' Developer Guide' in guide and brand+' \u5f00\u53d1\u6307\u5357' in guide, 'Guide brand')
+    resources = Path('sample/src/main/res')
+    for folder in ('values', 'values-zh-rCN'):
+        strings = (resources / folder / 'strings.xml').read_text()
+        require('name="app_name">Da Fit Watch SDK<' in strings and 'name="brand">Da Fit Watch ' in strings, folder)
     for name, prefix in [('README.md', 'en-'), ('README_CN.md', '')]:
         text = Path(name).read_text()
+        require(text.startswith('# '+brand+'\n') and 'MO YOUNG LIMITED' in text, name)
         require(SITE + '#'+prefix+'home' in text, name)
         require(not re.search(r'@[A-Z]+@', text), f'Unexpanded field: {name}')
         for url in re.findall(r'\]\(([^)]+)\)|<img src="([^"]+)"', text):
@@ -78,3 +109,5 @@ def check():
 
 if __name__ == '__main__':
     check()
+    if '--commits' in sys.argv:
+        check_commits()

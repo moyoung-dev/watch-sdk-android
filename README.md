@@ -1,11 +1,11 @@
-# MoYoung Watch Android SDK
+# Da Fit Watch Android SDK
 
 **English** · [简体中文](README_CN.md)
 
 [![Maven Central](https://img.shields.io/badge/Maven_Central-2.1.0-3157B7)](https://central.sonatype.com/artifact/com.moyoung.android/lib-ble-watch/2.1.0)
 ![Android](https://img.shields.io/badge/Android-API_21%2B-14775B)
 
-Connect a MoYoung watch over Bluetooth LE, read its battery level and explore 38 Java examples for settings, activity, health, messaging and file transfers.
+Developed by **MO YOUNG LIMITED**, this SDK connects Android apps to supported **Da Fit smartwatches** over Bluetooth LE. This repository includes a runnable sample app, bilingual documentation and 38 Java examples for settings, activity, health, messaging and file transfers.
 
 [Developer guide](https://moyoung-dev.github.io/watch-sdk-android/#en-home) · [API reference](https://moyoung-dev.github.io/watch-sdk-android/#en-api-quick-reference) · [FAQ](https://moyoung-dev.github.io/watch-sdk-android/#en-12-faq) · [Offline guide](https://github.com/moyoung-dev/watch-sdk-android/releases/download/v2.1.0/MoYoung-Watch-Android-Guide-2.1.0.html) · [Sample ZIP](https://github.com/moyoung-dev/watch-sdk-android/releases/download/v2.1.0/MoYoung-Watch-Android-SDK-2.1.0.zip)
 

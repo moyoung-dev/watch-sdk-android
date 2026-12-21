@@ -1,4 +1,8 @@
 <resources>
+    <string name="app_name">Da Fit Watch SDK</string>
+    <string name="brand">Da Fit Watch  ·  %1$s</string>
+    <string name="language_en">English</string>
+    <string name="language_zh">@string/chinese_native_name</string>
     <string name="installed">Installed</string>
     <string name="install_failed">Installation failed</string>
     <string name="install_pending">Transferred. Wait for installation feedback or verify on the watch and reconnect before sending another file.</string>

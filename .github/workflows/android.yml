@@ -14,10 +14,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check wrapper and publication
         run: |
           echo '16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da  gradle/wrapper/gradle-wrapper.jar' | sha256sum -c -
-          python3 .github/check.py
+          python3 .github/check.py --commits
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin

@@ -1,11 +1,11 @@
-# MoYoung Watch Android SDK
+# Da Fit Watch Android SDK
 
 [English](README.md) · **简体中文**
 
 [![Maven Central](https://img.shields.io/badge/Maven_Central-2.1.0-3157B7)](https://central.sonatype.com/artifact/com.moyoung.android/lib-ble-watch/2.1.0)
 ![Android](https://img.shields.io/badge/Android-API_21%2B-14775B)
 
-通过低功耗蓝牙连接 MoYoung 手表、读取电量，并通过 38 个 Java 示例了解设备设置、运动健康、消息和文件传输功能。
+**MO YOUNG LIMITED** 提供的 SDK 可通过低功耗蓝牙将支持的 **Da Fit 智能手表**接入 Android 应用。本仓库提供可运行的示例应用、双语开发指南和 38 个 Java 示例，涵盖设备设置、运动健康、消息和文件传输功能。
 
 [开发指南](https://moyoung-dev.github.io/watch-sdk-android/#home) · [接口速查](https://moyoung-dev.github.io/watch-sdk-android/#接口速查) · [常见问题](https://moyoung-dev.github.io/watch-sdk-android/#12-常见问题) · [离线指南](https://github.com/moyoung-dev/watch-sdk-android/releases/download/v2.1.0/MoYoung-Watch-Android-Guide-2.1.0.html) · [示例压缩包](https://github.com/moyoung-dev/watch-sdk-android/releases/download/v2.1.0/MoYoung-Watch-Android-SDK-2.1.0.zip)
 

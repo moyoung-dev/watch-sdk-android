@@ -1,5 +1,7 @@
 package com.crrepa.sdk.sample;
 
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.view.*;
 import android.widget.*;
 import java.util.*;
@@ -20,7 +22,20 @@ public final class CatalogFragment extends Page {
         return body;
     }
 
+    private final Map<Feature, String> searchTitles = new EnumMap<>(Feature.class);
+
+    private Resources localized(Locale locale) {
+        Configuration config = new Configuration(getResources().getConfiguration());
+        config.setLocale(locale);
+        return requireContext().createConfigurationContext(config).getResources();
+    }
+
     @Override void build() {
+        Resources zh = localized(Locale.SIMPLIFIED_CHINESE);
+        Resources en = localized(Locale.ENGLISH);
+        for (Feature feature : Feature.values()) {
+            searchTitles.put(feature, zh.getString(feature.title) + " " + en.getString(feature.title));
+        }
         groups = new Spinner(requireContext());
         groups.setId(R.id.feature_group);
         List<String> labels = new ArrayList<>();
@@ -49,7 +64,7 @@ public final class CatalogFragment extends Page {
         int chapter = 0;
         for (Feature f : Feature.values()) {
             if (group > 0 && f.chapter != group+4) continue;
-            if (!matches(search,f.zh+" "+f.en+" "+getString(f.title)+" "+f.method+" "+f.callback+" "+f.secondary
+            if (!matches(search,searchTitles.get(f)+" "+f.method+" "+f.callback+" "+f.secondary
                     +" "+f.keywords+" "+f.example.getClass().getSimpleName())) continue;
             if (chapter != f.chapter) {
                 chapter = f.chapter;

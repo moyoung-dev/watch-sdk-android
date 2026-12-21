@@ -27,7 +27,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         setContentView(binding.getRoot());
-        binding.brand.setText("MoYoung Watch  ·  "+BuildConfig.VERSION_NAME);
+        binding.brand.setText(getString(R.string.brand, BuildConfig.VERSION_NAME));
         binding.options.setOnClickListener(v -> options());
         binding.device.setOnClickListener(v -> show(0,null));
         binding.features.setOnClickListener(v -> show(1,null));
@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void options() {
-        String[] choices = {"English","简体中文",getString(R.string.system),
+        String[] choices = {getString(R.string.language_en),getString(R.string.language_zh),getString(R.string.system),
                 getString(R.string.light),getString(R.string.dark)};
         new AlertDialog.Builder(this).setTitle(R.string.options).setItems(choices,(dialog,i) -> {
             if (i <= 2) AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(
